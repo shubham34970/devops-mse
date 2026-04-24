@@ -1,0 +1,18 @@
+shubh@Shubham:~$ cd ~
+shubh@Shubham:~$ touch index.html
+shubh@Shubham:~$ echo "<html><body><h1>Welcome to My Server</h1></body></html>" > index.html
+shubh@Shubham:~$ ls -l index.html
+-rw-r--r-- 1 shubh shubh 56 Apr 24 08:37 index.html
+shubh@Shubham:~$ chmod 777 index.html
+shubh@Shubham:~$ ls -l index.html
+-rwxrwxrwx 1 shubh shubh 56 Apr 24 08:37 index.html
+shubh@Shubham:~$ sudo chown www-data:www-data index.html
+[sudo] password for shubh:
+Sorry, try again.
+[sudo] password for shubh:
+shubh@Shubham:~$ chmod 755 index.html
+chmod: changing permissions of 'index.html': Operation not permitted
+shubh@Shubham:~$ sudo chmod 755 index.html
+shubh@Shubham:~$ ls -l index.html
+-rwxr-xr-x 1 www-data www-data 56 Apr 24 08:37 index.html
+shubh@Shubham:~$

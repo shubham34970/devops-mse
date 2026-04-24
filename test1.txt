@@ -1,0 +1,173 @@
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+shubh@Shubham:~$ whoami
+shubh
+shubh@Shubham:~$ id -un
+shubh
+shubh@Shubham:~$ w
+ 08:14:08 up 2 min,  1 user,  load average: 0.01, 0.02, 0.00
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+shubh    pts/1    -                08:11    2:40   0.06s  0.04s -bash
+shubh@Shubham:~$ last
+reboot   system boot  6.6.87.2-microso Fri Apr 24 08:11   still running
+reboot   system boot  6.6.87.2-microso Fri Apr 24 05:56 - 05:56  (00:00)
+reboot   system boot  6.6.87.2-microso Mon Apr  6 10:23 - 10:27  (00:04)
+reboot   system boot  6.6.87.2-microso Mon Apr  6 10:20 - 10:22  (00:02)
+
+wtmp begins Mon Apr  6 10:20:19 2026
+shubh@Shubham:~$ uname -a
+Linux Shubham 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+shubh@Shubham:~$ hostname
+Shubham
+shubh@Shubham:~$ uptime
+ 08:16:52 up 5 min,  1 user,  load average: 0.00, 0.00, 0.00
+shubh@Shubham:~$ sudo groupadd developers
+[sudo] password for shubh:
+Sorry, try again.
+[sudo] password for shubh:
+Sorry, try again.
+[sudo] password for shubh:
+shubh@Shubham:~$ sudo groupadd developers
+groupadd: group 'developers' already exists
+shubh@Shubham:~$ sudo groupadd developers1
+shubh@Shubham:~$ sudo groupadd qa2
+shubh@Shubham:~$ cat /etc/group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,shubh
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:shubh
+floppy:x:25:
+tape:x:26:
+sudo:x:27:shubh
+audio:x:29:
+dip:x:30:shubh
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:shubh
+staff:x:50:
+games:x:60:
+users:x:100:shubh
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+landscape:x:105:
+polkitd:x:990:
+admin:x:106:
+netdev:x:107:
+shubh:x:1000:
+developers:x:1001:
+developers1:x:1002:
+qa2:x:1003:
+shubh@Shubham:~$ ^C
+shubh@Shubham:~$ getent group developers
+developers:x:1001:
+shubh@Shubham:~$ getent group qa
+shubh@Shubham:~$ sudo useradd -m -G developers1 swaroop
+shubh@Shubham:~$ sudo useradd -m -G developers aman
+sudo useradd -m -G developers ritu
+sudo useradd -m -G qa karan
+useradd: group 'qa' does not exist
+shubh@Shubham:~$ sudo useradd -m -G developers aman
+useradd: user 'aman' already exists
+shubh@Shubham:~$ sudo useradd -m -G developers1 manas
+shubh@Shubham:~$ sudo useradd -m -G developers1 swaroop
+useradd: user 'swaroop' already exists
+shubh@Shubham:~$ getent group developers
+developers:x:1001:aman,ritu
+shubh@Shubham:~$ getent group qa
+shubh@Shubham:~$ getent group qa
+qa:x:1003:karan
+
+shubh@Shubham:~$ id aman
+shubh@Shubham:~$ id ritu
+shubh@Shubham:~$ id karan
+uid=1007(aman) gid=1009(aman) groups=1009(aman),1001(developers)
+uid=1008(ritu) gid=1010(ritu) groups=1010(ritu),1001(developers)
+uid=1009(karan) gid=1011(karan) groups=1011(karan),1003(qa)
+
+shubh@Shubham:~$ sudo pkill -u ritu   # (only if logged in, safe to run anyway)
+shubh@Shubham:~$ sudo userdel -r ritu
+userdel: ritu mail spool (/var/mail/ritu) not found
+
+shubh@Shubham:~$ id ritu
+id: ‘ritu’: no such user
+
+shubh@Shubham:~$ sudo pkill -u aman
+shubh@Shubham:~$ sudo pkill -u karan
+
+shubh@Shubham:~$ sudo userdel -r aman
+shubh@Shubham:~$ sudo userdel -r karan
+userdel: aman mail spool (/var/mail/aman) not found
+userdel: karan mail spool (/var/mail/karan) not found
+
+shubh@Shubham:~$ id aman
+shubh@Shubham:~$ id karan
+id: ‘aman’: no such user
+id: ‘karan’: no such user
+
+shubh@Shubham:~$ sudo groupdel developers
+shubh@Shubham:~$ sudo groupdel qa
+
+shubh@Shubham:~$ getent group developers
+shubh@Shubham:~$ getent group qa
+
+shubh@Shubham:~$ sudo groupadd developers
+shubh@Shubham:~$ sudo groupadd qa
+
+shubh@Shubham:~$ cat /etc/group
+developers:x:1018:
+qa:x:1019:
+
+shubh@Shubham:~$ sudo useradd -m -G developers aman
+shubh@Shubham:~$ sudo useradd -m -G developers ritu
+shubh@Shubham:~$ sudo useradd -m -G qa karan
+
+shubh@Shubham:~$ id aman
+shubh@Shubham:~$ id ritu
+shubh@Shubham:~$ id karan
+uid=1012(aman) gid=1020(aman) groups=1020(aman),1018(developers)
+uid=1013(ritu) gid=1021(ritu) groups=1021(ritu),1018(developers)
+uid=1014(karan) gid=1022(karan) groups=1022(karan),1019(qa)
+
+shubh@Shubham:~$ who | grep ritu
+shubh@Shubham:~$ pkill -u ritu
+
+shubh@Shubham:~$ sudo userdel -r ritu
+userdel: ritu mail spool (/var/mail/ritu) not found
+
+shubh@Shubham:~$ id ritu
+id: ‘ritu’: no such user
